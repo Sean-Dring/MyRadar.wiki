@@ -111,6 +111,7 @@ SmartPower state with reading ages. Unsupported or missing data is unknown;
 the simulated detector is identified as simulated. Disconnected/reconnecting
 states are shown without stale detector readings. Recent traffic confirms
 communication, not that radar detection or audio can never fail.
+
 <img width="516" height="1143" alt="MyRadar Status" src="https://github.com/user-attachments/assets/788c87dd-0743-48c2-9cd5-750a97c880a0" />
 
 The window closes when the spoken audio finishes, not when speech synthesis
@@ -130,7 +131,8 @@ The MENU button, to the right of the Connect/Disconnect button, opens a dark,
 scrollable panel of Home Screen-style buttons: **Refresh paired devices**,
 **Open Bluetooth settings**, **Troubleshoot**, **Event log**, and
 **Export troubleshooting**. Debug builds
-also include the simulated detector. Troubleshoot works with or without a detector
+also include the simulated detector.
+Troubleshoot works with or without a detector
 connected. It first opens a live **connection report** (app version and build, selected detector and
 address, detected model and where it came from, the detector's ID and firmware
 reply, connection state/channel/attempts/last error, bytes and frames received,
