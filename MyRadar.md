@@ -2,10 +2,10 @@
 
 An experimental Android app for spoken X-, K-, and Ka-band alerts from paired
 detectors (iRadar 100, 200, 230, 900, 950, other "iRAD" models, and S-Series). It uses Bluetooth Classic SPP and Android's installed
-offline English text-to-speech voice. The app has no Internet permission and
-does not use accounts, maps, community alerts, subscriptions, or web APIs.
+offline English text-to-speech voice. The app has no Internet permissions/features and
+does not use accounts, maps, community alerts, subscriptions, or web APIs. Its free forever, and will stop your old radar being e-waste.
 
-##Supported detector models
+## Supported Detector Models
 
 The app detects the model automatically on connect (from the detector's reply, or
 failing that its Bluetooth name). There is no manual model setting.
@@ -53,17 +53,6 @@ Bluetooth routing, so Sena, Interfone and Cardo intercoms keep working as normal
    status, and problems are shown as a short message. The phone's audio routing determines whether speech is heard through
    a connected motorcycle intercom.
 
-## Build
-
-Build a debug APK with Android SDK 35 using the included Gradle wrapper:
-
-```text
-gradlew.bat :app:assembleDebug
-gradlew.bat :app:testDebugUnitTest
-```
-
-The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
-
 ## Sideloading on a phone
 
 Copy `release\MyRadar-0.10.9.apk` to the phone (USB, cloud drive or email)
@@ -100,15 +89,16 @@ The steps and availability vary by Android device and app.
 The Mute and City/Rural button labels automatically shrink to fit a single line
 in narrow windows, including split screen, while retaining their normal button sizes.
 
-#### Split-screen examples
+## Split-screen examples
 
 Portrait: MyRadar above Google Maps.
 
-![MyRadar and Google Maps in portrait split screen](<Documents/Split Screen (Portrait).png>)
+<img width="487" height="1082" alt="Split Screen (Portrait)" src="https://github.com/user-attachments/assets/e35a8292-dd62-4640-8191-dee78f681f1e" />
 
 Landscape: MyRadar beside Google Maps.
 
-![MyRadar and Google Maps in landscape split screen](<Documents/Split Screen (landscape).png>)
+<img width="1082" height="487" alt="Split Screen (Landscape)" src="https://github.com/user-attachments/assets/f45c01fc-8444-48a2-9acf-507455449921" />
+
 
 The mapping app supplies its own maps and guidance; MyRadar does not change
 its map colours. Test split-screen visibility and both apps' audio through your
@@ -121,6 +111,7 @@ SmartPower state with reading ages. Unsupported or missing data is unknown;
 the simulated detector is identified as simulated. Disconnected/reconnecting
 states are shown without stale detector readings. Recent traffic confirms
 communication, not that radar detection or audio can never fail.
+<img width="516" height="1143" alt="MyRadar Status" src="https://github.com/user-attachments/assets/788c87dd-0743-48c2-9cd5-750a97c880a0" />
 
 The window closes when the spoken audio finishes, not when speech synthesis
 finishes. A radar alert or connection change dismisses it; alerts always take
@@ -162,29 +153,6 @@ sends its "no alert" packet, with the 2 s timeout as a fallback.
 If the Bluetooth link drops (for example the detector loses power when the
 ignition goes off) the screen shows RECONNECTING and retries every 5 s until you
 tap the Connected/Connecting button to disconnect.
-
-There is no connected-session or no-alert timeout. While connected to a real
-detector, the app sends a read-only settings request every 30 s to maintain
-outbound traffic during quiet periods; it does not re-identify the model or
-disconnect when a reply is absent. This is a mitigation for possible
-detector-side idle closure, not proof of the cause of the reported five-minute
-i900 disconnect. Only a closed/failed Bluetooth stream or a failed command write
-triggers reconnect. MENU > Troubleshoot shows the successful keep-alive write
-count (not a detector acknowledgement) and the last error; unexpected EOF is
-also recorded. Command frames share one writer so tests, controls and keep-alives
-cannot interleave. Manual disconnect cancels maintenance and queued commands.
-An i900 hardware test beyond five minutes is still required; an emulator cannot
-verify detector firmware or the phone's Bluetooth/power-management behaviour.
-
-The i900 still disconnected at approximately 300 s with 0.10.2; the settings
-traffic did not resolve that fault. Version 0.10.3 is a diagnostic update, not a
-confirmed connection fix. Troubleshoot now separates live connection data from
-**LAST FAILED ATTEMPT (HISTORICAL)**: a failure-time snapshot records whether the
-error happened while connecting, opening streams, reading or writing, with the
-connection duration, received traffic, last frame and keep-alive write count.
-The first failure in an attempt is kept so a subsequent socket-close read error
-does not hide an earlier write failure. This historical snapshot survives
-reconnection only in memory and is explicitly not current detector data.
 
 ## Troubleshooting
 
