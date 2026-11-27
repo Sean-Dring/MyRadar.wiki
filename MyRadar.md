@@ -1,5 +1,7 @@
 # Welcome to the MyRadar wiki!
 
+I created this app after Cobra Electronics decided to "brick" my device via turning off its support via their web service. I did reach out to them to tell them that it was a bad decision and as a disabled customer the features they turned off made the device useless. I also suggested ways in which they could make their solution better. They ignored everything I said, so i created my own that not only is free (forever) but does not require a subscription to a pointless web service (lets call it what it is [Enshittification](https://youtu.be/T4Upf_B9RLQ?si=5LC43P3pFUXJFspj))
+
 An experimental Android app for spoken X-, K-, and Ka-band alerts from paired
 detectors (iRadar 100, 200, 230, 900, 950, other "iRAD" models, and S-Series). It uses Bluetooth Classic SPP and Android's installed
 offline English text-to-speech voice. The app has no Internet permissions/features and
